@@ -27,6 +27,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.115.0",
+    "discord.js": "^14.28.1",
     "nostr-tools": "^2.7.2",
     "ws": "^8.18.0"
   }

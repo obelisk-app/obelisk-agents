@@ -99,6 +99,30 @@ module.exports = {
       env: baseEnv,
     },
     // ── Add additional bots here ──
+    {
+      name: 'obelisk-welcome-bot',
+      script: 'bots/welcome-bot.mjs',
+      cwd,
+      node_args: nodeArgs,
+      watch: false,
+      autorestart: true,
+      min_uptime: 10000,
+      restart_delay: 5000,
+      max_restarts: 10,
+      env: baseEnv,
+    },
+    {
+      name: 'obelisk-discord-bridge',
+      script: 'bots/discord-bridge.mjs',
+      cwd,
+      node_args: nodeArgs,
+      watch: false,
+      autorestart: true,
+      min_uptime: 10000,
+      restart_delay: 5000,
+      max_restarts: 10,
+      env: baseEnv,
+    },
 
     // Management web UI + API (agents.obelisk.ar). Not a bot: it is the
     // control plane for everything above.
