@@ -391,11 +391,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .nui-method-icon svg { width: 20px; height: 20px; }
 .nui-method-label { font-weight: 600; letter-spacing: -0.01em; }
 .nui-method-hint { font-size: 12px; line-height: 1.35; }
-.nui-qr { border-radius: 12px; background: #fafafa; padding: 8px; }
 .nui-key-display { font-size: 11px; }
-.nui-open-signer {
-  display: flex; align-items: center; justify-content: center;
-  margin: 0 0 12px; padding: 10px 14px; border-radius: 9999px;
-  background: #b4f953; color: #0a0a0a; font-weight: 700; font-size: 14px;
-}
 .nui-modal input[type="checkbox"] { accent-color: #b4f953; }

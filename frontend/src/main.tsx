@@ -16,9 +16,6 @@ import { Docs } from './components/Docs'
 
 function App() {
   const [session, setSession] = useState<Session | null>(null)
-  // true after an explicit logout: the login screen then waits for a
-  // deliberate signer choice instead of silently signing back in.
-  const [loggedOut, setLoggedOut] = useState(false)
   const [path, setPath] = useState(window.location.pathname)
 
   const check = () => api.session().then(setSession).catch(() => setSession({ authed: false }))
@@ -32,7 +29,7 @@ function App() {
     )
   }
 
-  if (!session.authed) return <Login onLogin={check} fresh={loggedOut} />
+  if (!session.authed) return <Login onLogin={check} />
 
   return (
     <>
@@ -40,7 +37,7 @@ function App() {
       <Layout
         session={session}
         path={path}
-        onLogout={() => { setLoggedOut(true); setSession({ authed: false }) }}
+        onLogout={() => setSession({ authed: false })}
       >
         <Router onChange={(e) => setPath(e.url)}>
           <Dashboard path="/" />
@@ -56,7 +53,8 @@ function App() {
 }
 
 render(
-  <NostrSessionProvider theme="la-crypta" autoRestore>
+  <NostrSessionProvider theme="la-crypta" autoRestore={false}
+    signerStorage={{ getItem: () => null, setItem: () => {}, removeItem: () => {} }}>
     <App />
   </NostrSessionProvider>,
   document.getElementById('app')!,

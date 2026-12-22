@@ -27,8 +27,7 @@ export function Layout({ session, path, onLogout, children }: {
 
   useEffect(() => setDrawer(false), [path])
 
-  // Server session, persisted signer and SDK session all go — otherwise a
-  // reload would sign straight back in with the saved signer.
+  // End the server session and clear credentials left by older versions.
   const logout = async () => {
     await api.logout().catch(() => {})
     await clearStoredSigners(signer)

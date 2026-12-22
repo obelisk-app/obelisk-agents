@@ -86,9 +86,9 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   session: () => req<Session>('/api/auth/session'),
-  challenge: () => req<{ challenge: string }>('/api/auth/challenge'),
-  login: (event: object) =>
-    req<{ ok: boolean }>('/api/auth/login', { method: 'POST', body: JSON.stringify({ event }) }),
+  challenge: (signal: AbortSignal) => req<{ challenge: string }>('/api/auth/challenge', { signal }),
+  login: (event: object, signal: AbortSignal) =>
+    req<{ ok: boolean }>('/api/auth/login', { method: 'POST', body: JSON.stringify({ event }), signal }),
   logout: () => req<{ ok: boolean }>('/api/auth/logout', { method: 'POST' }),
 
   bots: () => req<Bot[]>('/api/bots'),
